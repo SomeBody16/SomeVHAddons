@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="17" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_STRING" value="-AoutRefMapFile=D:\Filip\MinecraftServer\somevhaddons\build\classes\java\main\somevhaddons-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=D:\Filip\MinecraftServer\somevhaddons\build\loom-cache\mixin-map-loom.mappings.1_18_2.layered+hash.1757945524-v2-forge-1.18.2-40.3.11.main.tiny -AinMapFileNamedIntermediary=C:\Users\Filip\.gradle\caches\fabric-loom\1.18.2\loom.mappings.1_18_2.layered+hash.1757945524-v2-forge-1.18.2-40.3.11\mappings-mixin-srg.tiny" />
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="somevhaddons.test" options="-AoutRefMapFile=D:\Filip\MinecraftServer\somevhaddons\build\classes\java\test\test-somevhaddons-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=D:\Filip\MinecraftServer\somevhaddons\build\loom-cache\mixin-map-loom.mappings.1_18_2.layered+hash.1757945524-v2-forge-1.18.2-40.3.11.test.tiny -AinMapFileNamedIntermediary=C:\Users\Filip\.gradle\caches\fabric-loom\1.18.2\loom.mappings.1_18_2.layered+hash.1757945524-v2-forge-1.18.2-40.3.11\mappings-mixin-srg.tiny" />
+    </option>
+  </component>
+</project>

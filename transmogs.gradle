@@ -1,0 +1,89 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+sourceSets {
+    main {
+        resources {
+            srcDir 'src/main/transmogs'
+        }
+    }
+}
+
+tasks.register('generateTransmogs') {
+    group = 'generate'
+    description = 'Generates Vault Hunters API configs from transmog metadata.'
+
+    def inputDir = file('transmogs')
+    def outputDir = file("src/main/transmogs")
+
+    doLast {
+        outputDir.deleteDir()
+        if (!inputDir.exists()) return
+
+        inputDir.eachDir { directory ->
+            def id = directory.name
+
+            def metadataFile = new File(directory, 'metadata.json')
+            if (!metadataFile.exists()) {
+                throw new Error('metadata.json does not exists for ' + id)
+            }
+
+            def metadata = new JsonSlurper().parse(metadataFile)
+            def type = metadata.type
+            def rarity = metadata.rarity
+
+            // 1. Create Handheld Models JSON
+            def handheldModel = [
+                    MODELS: [[
+                                     id                     : "vhapi:gear/${type}/${id}",
+                                     displayName            : metadata.displayName,
+                                     discoverOnRoll         : metadata.discoverOnRoll,
+                                     allowTransmogrification: metadata.allowTransmogrification
+                             ]]
+            ]
+            def modelFile = file("$outputDir/data/vhapi/vault_configs/gear/handheld_models/${type}/${id}.json")
+            modelFile.parentFile.mkdirs()
+            modelFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(handheldModel))
+
+            // 2. Create Model Rolls JSON
+            def rarities = ["SCRAPPY", "COMMON", "RARE", "EPIC", "OMEGA", "UNIQUE"]
+            def rollsMap = [:]
+            rarities.each { r ->
+                rollsMap[r] = (r == rarity) ? ["vhapi:gear/${type}/${id}"] : []
+            }
+
+            def modelRolls = [("${type.toUpperCase()}_MODEL_ROLLS"): rollsMap]
+            def rollsFile = file("$outputDir/data/vhapi/vault_configs/gear/model_rolls/${id}.json")
+            rollsFile.parentFile.mkdirs()
+            rollsFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(modelRolls))
+
+            // 3. Copy Textures
+            metadata.textures.each { fileName ->
+                def sourceImg = new File(directory, fileName)
+                if (sourceImg.exists()) {
+                    def destDir = file("$outputDir/assets/vhapi/textures/item/gear/${type}")
+                    destDir.mkdirs()
+                    copy {
+                        from sourceImg
+                        into destDir
+                    }
+                }
+            }
+
+            // 4. Copy models
+            metadata.models.each { fileName ->
+                def sourceImg = new File(directory, fileName)
+                if (sourceImg.exists()) {
+                    def destDir = file("$outputDir/assets/vhapi/models/item/gear/${type}")
+                    destDir.mkdirs()
+                    copy {
+                        from sourceImg
+                        into destDir
+                    }
+                }
+            }
+
+            println "Processed: ${id}"
+        }
+    }
+}

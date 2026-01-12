@@ -1,0 +1,14 @@
+{
+  "type": "axe",
+  "displayName": "Hammer of Destiny",
+  "discoverOnRoll": true,
+  "allowTransmogrification": true,
+  "rarity": "OMEGA",
+  "textures": [
+    "hammer_of_destiny.png",
+    "hammer_of_destiny_e.png"
+  ],
+  "models": [
+    "hammer_of_destiny.json"
+  ]
+}
