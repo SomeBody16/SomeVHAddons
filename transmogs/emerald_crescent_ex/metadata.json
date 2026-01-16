@@ -1,0 +1,14 @@
+{
+  "type": "trident",
+  "displayName": "Emerald Crescent-EX",
+  "discoverOnRoll": true,
+  "allowTransmogrification": true,
+  "rarity": "OMEGA",
+  "textures": [
+    "emerald_crescent_ex.png",
+    "emerald_crescent_ex_e.png"
+  ],
+  "models": [
+    "emerald_crescent_ex.json"
+  ]
+}

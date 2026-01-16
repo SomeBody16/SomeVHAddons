@@ -44,6 +44,7 @@ dependencies {
     implementation "curse.maven:the_vault-458203:$the_vault_version"
     implementation "curse.maven:vhapi-1118899:$vhapi_version"
     implementation "curse.maven:sophisticated_backpacks_vh-696425:$sophisticated_backpacks_version"
+    implementation "curse.maven:valkyrien_skies-258371:$valkyrien_skies_version"
 }
 
 processResources {

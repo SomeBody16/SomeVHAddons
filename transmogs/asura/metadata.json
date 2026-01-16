@@ -1,0 +1,14 @@
+{
+  "type": "trident",
+  "displayName": "Asura",
+  "discoverOnRoll": true,
+  "allowTransmogrification": true,
+  "rarity": "OMEGA",
+  "textures": [
+    "asura.png",
+    "asura_e.png"
+  ],
+  "models": [
+    "asura.json"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "sword",
+  "displayName": "Oathkeeper",
+  "discoverOnRoll": true,
+  "allowTransmogrification": true,
+  "rarity": "OMEGA",
+  "textures": [
+    "oathkeeper.png",
+    "oathkeeper_e.png",
+    "oathkeeper_particle.png",
+    "oathkeeper_particle.png.mcmeta"
+  ],
+  "models": [
+    "oathkeeper.json"
+  ]
+}

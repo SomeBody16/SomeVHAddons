@@ -1,0 +1,17 @@
+{
+  "PREFIXES": [
+    {
+      "id": "somevhaddons_dr",
+      "display": "Dr. ",
+      "color": "#00FFFF",
+      "cost": 100
+    },
+    {
+      "id": "somevhaddons_dr_hab",
+      "display": "Dr hab. ",
+      "color": "#00FFFF",
+      "cost": 100
+    }
+  ],
+  "SUFFIXES": []
+}

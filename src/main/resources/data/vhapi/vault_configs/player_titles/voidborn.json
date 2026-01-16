@@ -1,0 +1,11 @@
+{
+  "PREFIXES": [
+    {
+      "id": "somevhaddons_voidborn",
+      "display": "Voidborn ",
+      "color": "#1C1C3C",
+      "cost": 4
+    }
+  ],
+  "SUFFIXES": []
+}

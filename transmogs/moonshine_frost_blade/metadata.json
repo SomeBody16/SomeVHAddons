@@ -1,0 +1,14 @@
+{
+  "type": "sword",
+  "displayName": "Moonshine Frost Blade",
+  "discoverOnRoll": true,
+  "allowTransmogrification": true,
+  "rarity": "OMEGA",
+  "textures": [
+    "moonshine_frost_blade.png",
+    "moonshine_frost_blade_e.png"
+  ],
+  "models": [
+    "moonshine_frost_blade.json"
+  ]
+}
